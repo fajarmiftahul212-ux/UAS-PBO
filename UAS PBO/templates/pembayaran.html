@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>
+        Pembayaran
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+    <nav>
+
+        <h2>
+            Laundry Jarraja_
+        </h2>
+
+        <a href="/">
+            Dashboard
+        </a>
+
+        <a href="/pelanggan">
+            Pelanggan
+        </a>
+
+        <a href="/transaksi">
+            Transaksi
+        </a>
+
+    </nav>
+
+
+    <div class="container">
+
+        <h1>
+            Pembayaran
+        </h1>
+
+
+        <div class="card">
+
+            <p>
+                Pelanggan:
+                <strong>
+                    {{ transaksi.pelanggan.nama }}
+                </strong>
+            </p>
+
+            <p>
+                Layanan:
+                <strong>
+                    {{ transaksi.layanan.nama }}
+                </strong>
+            </p>
+
+            <p>
+                Berat:
+                <strong>
+                    {{ transaksi.berat }} kg
+                </strong>
+            </p>
+
+            <p>
+                Total:
+                <strong>
+                    Rp{{ "{:,.0f}".format(
+                        transaksi.get_total()
+                    ) }}
+                </strong>
+            </p>
+
+        </div>
+
+
+        {% with messages = get_flashed_messages() %}
+
+            {% for message in messages %}
+
+                <p class="message">
+                    {{ message }}
+                </p>
+
+            {% endfor %}
+
+        {% endwith %}
+
+
+        {% if kembalian is defined %}
+
+            <div class="success">
+
+                Pembayaran berhasil!
+
+                <br>
+
+                Kembalian:
+
+                <strong>
+                    Rp{{ "{:,.0f}".format(kembalian) }}
+                </strong>
+
+            </div>
+
+        {% endif %}
+
+
+        <form
+            method="POST"
+        >
+
+            <label>
+                Uang Pembayaran
+            </label>
+
+            <input
+                type="number"
+                name="uang"
+                min="1"
+                required
+            >
+
+
+            <button
+                type="submit"
+                class="button"
+            >
+                Bayar
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

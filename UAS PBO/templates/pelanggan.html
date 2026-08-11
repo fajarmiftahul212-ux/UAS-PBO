@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>
+        Data Pelanggan
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+    <nav>
+
+        <h2>
+            Laundry Jarraja_
+        </h2>
+
+        <a href="/">
+            Dashboard
+        </a>
+
+        <a href="/pelanggan">
+            Pelanggan
+        </a>
+
+        <a href="/transaksi">
+            Transaksi
+        </a>
+
+    </nav>
+
+
+    <div class="container">
+
+        <h1>
+            Data Pelanggan
+        </h1>
+
+        <a
+            href="/pelanggan/tambah"
+            class="button"
+        >
+            + Tambah Pelanggan
+        </a>
+
+
+        {% with messages = get_flashed_messages() %}
+
+            {% for message in messages %}
+
+                <p class="message">
+                    {{ message }}
+                </p>
+
+            {% endfor %}
+
+        {% endwith %}
+
+
+        <table>
+
+            <tr>
+
+                <th>
+                    No
+                </th>
+
+                <th>
+                    Nama
+                </th>
+
+                <th>
+                    No HP
+                </th>
+
+                <th>
+                    Jenis
+                </th>
+
+            </tr>
+
+
+            {% for p in pelanggan %}
+
+            <tr>
+
+                <td>
+                    {{ loop.index }}
+                </td>
+
+                <td>
+                    {{ p.nama }}
+                </td>
+
+                <td>
+                    {{ p.no_hp }}
+                </td>
+
+                <td>
+
+                    {% if p.__class__.__name__ == "Member" %}
+
+                        Member
+
+                    {% else %}
+
+                        Reguler
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</body>
+
+</html>

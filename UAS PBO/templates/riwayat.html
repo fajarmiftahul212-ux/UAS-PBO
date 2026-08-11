@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>Riwayat Transaksi</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav>
+
+    <h2>Laundry Jarraja_</h2>
+
+    <a href="/">Dashboard</a>
+    <a href="/pelanggan">Pelanggan</a>
+    <a href="/transaksi">Transaksi</a>
+    <a href="/riwayat">Riwayat</a>
+
+</nav>
+
+
+<div class="container">
+
+    <h1>Riwayat Transaksi</h1>
+
+
+    {% if transaksi %}
+
+    <table>
+
+        <tr>
+            <th>No</th>
+            <th>Pelanggan</th>
+            <th>Layanan</th>
+            <th>Berat</th>
+            <th>Total</th>
+            <th>Status</th>
+        </tr>
+
+
+        {% for t in transaksi %}
+
+        <tr>
+
+            <td>
+                {{ loop.index }}
+            </td>
+
+            <td>
+                {{ t.pelanggan.nama }}
+            </td>
+
+            <td>
+                {{ t.layanan.nama }}
+            </td>
+
+            <td>
+                {{ t.berat }} kg
+            </td>
+
+            <td>
+                Rp{{ "{:,.0f}".format(t.get_total()) }}
+            </td>
+
+            <td>
+                {{ t.status }}
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+        <div class="card">
+
+            <p>
+                Belum ada transaksi.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>

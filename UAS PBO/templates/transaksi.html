@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>Transaksi Laundry</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav>
+
+    <h2>Laundry Jarraja_</h2>
+
+    <a href="/">Dashboard</a>
+    <a href="/pelanggan">Pelanggan</a>
+    <a href="/transaksi">Transaksi</a>
+
+</nav>
+
+
+<div class="container">
+
+    <h1>Transaksi Laundry</h1>
+
+
+    <!-- PESAN -->
+
+    {% with messages = get_flashed_messages() %}
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="message">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+
+    <!-- ============================== -->
+    <!-- FORM BUAT TRANSAKSI -->
+    <!-- ============================== -->
+
+    <div class="card">
+
+        <h2>Buat Transaksi</h2>
+
+        <form action="/transaksi/tambah"
+              method="POST">
+
+            <label>Pelanggan</label>
+
+            <select name="pelanggan" required>
+
+                {% for p in pelanggan %}
+
+                    <option value="{{ loop.index0 }}">
+                        {{ p.nama }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+
+            <label>Layanan</label>
+
+            <select name="layanan" required>
+
+                {% for l in layanan %}
+
+                    <option value="{{ loop.index0 }}">
+                        {{ l.nama }} - Rp{{ "{:,.0f}".format(l.harga) }}/kg
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+
+            <label>Berat Laundry (kg)</label>
+
+            <input type="number"
+                   name="berat"
+                   step="0.1"
+                   min="0.1"
+                   required>
+
+
+            <button type="submit"
+                    class="button">
+
+                Buat Transaksi
+
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- ============================== -->
+    <!-- RIWAYAT / DAFTAR TRANSAKSI -->
+    <!-- ============================== -->
+
+    <h2>Riwayat Transaksi</h2>
+
+    {% if transaksi %}
+
+    <table>
+
+        <tr>
+
+            <th>No</th>
+            <th>Pelanggan</th>
+            <th>Layanan</th>
+            <th>Berat</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Pembayaran</th>
+
+        </tr>
+
+
+        {% for t in transaksi %}
+
+        <tr>
+
+            <td>
+                {{ loop.index }}
+            </td>
+
+
+            <td>
+                {{ t.pelanggan.nama }}
+            </td>
+
+
+            <td>
+                {{ t.layanan.nama }}
+            </td>
+
+
+            <td>
+                {{ t.berat }} kg
+            </td>
+
+
+            <td>
+                Rp{{ "{:,.0f}".format(t.get_total()) }}
+            </td>
+
+
+            <!-- STATUS -->
+
+            <td>
+
+                <form action="{{ url_for('ubah_status', index=loop.index0) }}"
+                      method="POST">
+
+                    <select name="status"
+                            onchange="this.form.submit()">
+
+                        <option value="Diterima"
+                            {% if t.status == "Diterima" %}
+                            selected
+                            {% endif %}>
+                            Diterima
+                        </option>
+
+                        <option value="Diproses"
+                            {% if t.status == "Diproses" %}
+                            selected
+                            {% endif %}>
+                            Diproses
+                        </option>
+
+                        <option value="Selesai"
+                            {% if t.status == "Selesai" %}
+                            selected
+                            {% endif %}>
+                            Selesai
+                        </option>
+
+                        <option value="Diambil"
+                            {% if t.status == "Diambil" %}
+                            selected
+                            {% endif %}>
+                            Diambil
+                        </option>
+
+                    </select>
+
+                </form>
+
+            </td>
+
+
+            <!-- PEMBAYARAN -->
+
+            <td>
+
+                <a class="button"
+                   href="{{ url_for('pembayaran', index=loop.index0) }}">
+
+                    Bayar
+
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+        <div class="card">
+
+            <p>
+                Belum ada transaksi.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>

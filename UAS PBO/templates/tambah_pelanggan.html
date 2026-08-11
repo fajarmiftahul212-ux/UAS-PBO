@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>
+        Tambah Pelanggan
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+    <nav>
+
+        <h2>
+            Laundry Jarraja_
+        </h2>
+
+        <a href="/">
+            Dashboard
+        </a>
+
+        <a href="/pelanggan">
+            Pelanggan
+        </a>
+
+        <a href="/transaksi">
+            Transaksi
+        </a>
+
+    </nav>
+
+
+    <div class="container">
+
+        <h1>
+            Tambah Pelanggan
+        </h1>
+
+
+        <form
+            method="POST"
+            action="/pelanggan/tambah"
+        >
+
+            <label>
+                Nama Pelanggan
+            </label>
+
+            <input
+                type="text"
+                name="nama"
+                required
+            >
+
+
+            <label>
+                Nomor HP
+            </label>
+
+            <input
+                type="text"
+                name="no_hp"
+                required
+            >
+
+
+            <label>
+                Jenis Pelanggan
+            </label>
+
+            <select name="jenis">
+
+                <option value="Reguler">
+                    Reguler
+                </option>
+
+                <option value="Member">
+                    Member
+                </option>
+
+            </select>
+
+
+            <button
+                type="submit"
+                class="button"
+            >
+                Simpan
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

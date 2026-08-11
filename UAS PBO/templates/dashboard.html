@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>
+        Dashboard Laundry
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+    <nav>
+
+        <h2>
+            Laundry Jarraja_
+        </h2>
+
+        <a href="/">
+            Dashboard
+        </a>
+
+        <a href="/pelanggan">
+            Pelanggan
+        </a>
+
+        <a href="/transaksi">
+            Transaksi
+        </a>
+
+    </nav>
+
+
+    <div class="container">
+
+        <h1>
+            Dashboard
+        </h1>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h2>
+                    {{ pelanggan|length }}
+                </h2>
+
+                <p>
+                    Pelanggan
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h2>
+                    {{ layanan|length }}
+                </h2>
+
+                <p>
+                    Layanan
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h2>
+                    {{ transaksi|length }}
+                </h2>
+
+                <p>
+                    Transaksi
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
